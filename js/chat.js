@@ -1,5 +1,5 @@
 // Atendimento automático que leva para o WhatsApp da Saeculum
-import { STORE, PRODUCTS, FITS, SIZES } from "./data.js?v=4";
+import { STORE, PRODUCTS, FITS, SIZES } from "./data.js?v=5";
 
 const $ = s => document.querySelector(s);
 const fab = $("#cfab"), panel = $("#cpanel"), body = $("#cbody"), nudge = $("#cnudge"), dot = $("#cdot");
