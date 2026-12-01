@@ -50,7 +50,7 @@ main{position:relative;z-index:2}
 .shop{padding:80px 0 20px}
 .shop h2{font-size:clamp(2.4rem,10vw,4.6rem);margin:12px 0 10px}
 .cards{display:grid;gap:14px;margin-top:8px}
-@media(min-width:600px){.cards{grid-template-columns:repeat(2,1fr)}}@media(min-width:1000px){.cards{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:600px){.cards{grid-template-columns:repeat(2,1fr)}}@media(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
 .pcard{display:flex;flex-direction:column;text-align:left;background:#14100c;border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:transform .15s var(--eo),border-color .2s}
 .pcard:active{transform:scale(.98)}
 .pimg{position:relative;display:block;aspect-ratio:11/13;background:radial-gradient(70% 70% at 50% 45%,#3a2c1e,#14100c 75%)}

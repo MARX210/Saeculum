@@ -1,4 +1,4 @@
-import { STORE, PRODUCTS, FITS, SIZES, LOOKS } from "./data.js";
+import { STORE, PRODUCTS, FITS, SIZES } from "./data.js";
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -7,7 +7,7 @@ const FRONT = "assets/shirts/front.webp";
 const ROM = ["I", "II", "III", "IV", "V", "VI"];
 
 /* ===== Abertura: camiseta real girando com a rolagem ===== */
-const N = 120, frames = new Array(N);
+const N = 180, frames = new Array(N);
 const cv = $("#seq"), ctx = cv.getContext("2d"), hero = $("#topo"), caps = $$(".cap");
 let want = 0, shown = -1, capIdx = 0, W = 0, H = 0;
 function load(i) { if (frames[i]) return; const im = new Image(); im.decoding = "async"; im.src = `assets/giro/${String(i).padStart(3, "0")}.webp`; frames[i] = im; im.onload = () => { if (Math.abs(i - want) < 3) draw(); }; }
@@ -21,7 +21,7 @@ function size() {
 function pick(i) { for (let d = 0; d < N; d++) { for (const j of [i - d, i + d]) if (j >= 0 && j < N && frames[j] && frames[j].complete && frames[j].naturalWidth) return frames[j]; } return null; }
 function draw() {
   const im = pick(want); if (!im) return;
-  ctx.clearRect(0, 0, W, H);
+  ctx.clearRect(0, 0, W, H); ctx.imageSmoothingQuality = "high";
   const mobile = W / H < .8, ar = im.naturalWidth / im.naturalHeight;
   let w, h, x, y;
   if (mobile) { w = Math.max(W, H * ar); h = w / ar; x = (W - w) / 2; y = Math.min(0, (H - h) * .35); }
@@ -44,7 +44,7 @@ size(); onScroll();
 
 /* ===== Coleção ===== */
 $("#cards").innerHTML = PRODUCTS.map((p, i) => `<button type="button" class="pcard" data-i="${i}">
-  <span class="pimg"><img src="${p.back}" alt="${p.name}, costas" loading="lazy" width="1000" height="1000"><img class="alt" src="${FRONT}" alt="" loading="lazy" width="1000" height="1000"></span>
+  <span class="pimg"><img src="${p.back}" alt="${p.name}, costas" loading="lazy" width="1100" height="1400"><img class="alt" src="${FRONT}" alt="" loading="lazy" width="1100" height="1400"></span>
   <span class="pinfo"><span class="pn">${p.n}</span><strong>${p.name}</strong><span class="pt">${p.theme}</span></span>
 </button>`).join("");
 $("#cards").addEventListener("click", e => { const b = e.target.closest(".pcard"); if (b) openSheet(+b.dataset.i); });
@@ -86,6 +86,5 @@ $("#orderBtn").addEventListener("click", e => {
 });
 $$(".wa").forEach(a => a.href = wa("Olá, Saeculum! Vi o site e quero saber mais sobre a coleção Æternvm."));
 
-$("#lgrid").innerHTML = LOOKS.map((src, i) => `<figure><img src="${src}" alt="Foto da campanha Saeculum Æternvm ${i + 1}" loading="lazy" width="960" height="960"></figure>`).join("");
 setFit(2);
 import("./chat.js");
