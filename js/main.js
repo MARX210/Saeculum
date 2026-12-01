@@ -1,4 +1,4 @@
-import { STORE, PRODUCTS, FITS, SIZES, LOOKS } from "./data.js?v=6";
+import { STORE, PRODUCTS, LOOKS } from "./data.js?v=8";
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -47,54 +47,147 @@ addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", () => { size(); onScroll(); });
 size(); onScroll();
 
-/* ===== Coleção ===== */
-$("#cards").innerHTML = PRODUCTS.map((p, i) => `<button type="button" class="pcard" data-i="${i}">
-  <span class="pimg"><img src="${p.back}" alt="${p.name}, costas" loading="lazy" width="1100" height="1400"><img class="alt" src="${FRONT}" alt="" loading="lazy" width="1100" height="1400"></span>
-  <span class="pinfo"><span class="pn">${p.n}</span><strong>${p.name}</strong><span class="pt">${p.theme}</span></span>
-</button>`).join("");
-$("#cards").addEventListener("click", e => { const b = e.target.closest(".pcard"); if (b) openSheet(+b.dataset.i); });
-
-/* ===== Gaveta da peça ===== */
-let cur = 0, fit = 2, size_ = null;
-const sheet = $("#sheet");
-function side(back) {
-  $("#gBack").classList.toggle("off", !back); $("#gFront").classList.toggle("off", back);
-  $("#vBack").setAttribute("aria-pressed", back); $("#vFront").setAttribute("aria-pressed", !back);
+/* ===== Catálogo: anel 3D que gira com a rolagem ===== */
+const ROMAN = ["I", "II", "III", "IV"];
+const titleOf = p => { const [a, ...b] = p.name.split(" "); return b.length ? `${a} <em>${b.join(" ")}</em>` : `<em>${a}</em>`; };
+$("#plates").innerHTML = PRODUCTS.map(p => `<li><a href="#colecao" data-look="${p.id}">${p.n} ${p.name}: ${p.theme}</a></li>`).join("");
+$("#ring").innerHTML = PRODUCTS.map((p, i) => `<a class="face" style="--i:${i}" href="#colecao" data-look="${p.id}" data-cursor="Montar" tabindex="-1" aria-hidden="true">
+  <img src="${p.back}" alt="" loading="lazy" width="1100" height="1400"><b>${ROMAN[i]}</b><i>INV. Nº ${p.n}</i></a>`).join("");
+const cat = $("#catalogo"), faces = $$(".face"); let ringOn = -1;
+function ringInfo(i) {
+  if (i === ringOn) return; ringOn = i; const p = PRODUCTS[i];
+  faces.forEach((f, j) => f.classList.toggle("on", j === i));
+  $("#ringIdx").textContent = `Sala ${ROMAN[i]}`;
+  $("#ringInfo").innerHTML = `<div class="ringdots">${PRODUCTS.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>
+    <h3>${titleOf(p)}</h3><p>${p.theme}</p><a class="go ul" href="#colecao" data-look="${p.id}">Montar esta peça →</a>`;
 }
-function openSheet(i) {
-  cur = i; const p = PRODUCTS[i];
-  $("#gBack").src = p.back; $("#gBack").alt = `${p.name}, costas`; $("#gFront").src = FRONT; $("#gFront").alt = `${p.name}, frente`;
-  $("#sTag").textContent = `${p.n} · Coleção Æternvm`; $("#sTitle").textContent = p.name; $("#sDesc").textContent = p.theme;
-  $("#err").textContent = ""; side(true); orderLink();
-  sheet.showModal(); sheet.scrollTop = 0;
+function ringScroll() {
+  const r = cat.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+  const deg = reduce ? 0 : -p * 270; $("#ring").style.setProperty("--ry", `${deg}deg`);
+  ringInfo(Math.min(3, Math.round(p * 3)));
 }
-$("#vBack").onclick = () => side(true); $("#vFront").onclick = () => side(false);
-let sx0 = null; $(".gal").addEventListener("pointerdown", e => sx0 = e.clientX);
-$(".gal").addEventListener("pointerup", e => { if (sx0 !== null && Math.abs(e.clientX - sx0) > 40) side($("#gBack").classList.contains("off")); sx0 = null; });
-$("#sClose").onclick = () => sheet.close();
-sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });
+addEventListener("scroll", ringScroll, { passive: true }); ringScroll();
 
-function setFit(i) { fit = i; if ($("#orderBtn")) orderLink(); $$(".fit").forEach((b, j) => b.setAttribute("aria-checked", j === i)); $("#fitDesc").textContent = FITS[i].desc; }
-$("#fits").innerHTML = FITS.map(f => `<button type="button" class="opt fit" role="radio">${f.name}</button>`).join("");
-$$(".fit").forEach((b, i) => b.onclick = () => setFit(i));
-$("#sizes").innerHTML = SIZES.map(s => `<button type="button" class="opt sz" role="radio" aria-checked="false">${s}</button>`).join("");
-$("#sizes").setAttribute("role", "radiogroup"); $("#sizes").setAttribute("aria-label", "Tamanho");
-$$(".sz").forEach(b => b.onclick = () => { size_ = b.textContent; $$(".sz").forEach(x => x.setAttribute("aria-checked", x === b)); $("#err").textContent = ""; orderLink(); });
-
-const wa = text => `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(text)}`;
-function orderLink() {
-  const p = PRODUCTS[cur];
-  $("#orderBtn").href = wa(`Olá, Saeculum! Quero a camiseta ${p.name} (Coleção Æternvm), modelagem ${FITS[fit].name}, tamanho ${size_ || "a definir"}.`);
-}
-$("#orderBtn").addEventListener("click", e => {
-  if (!size_) { e.preventDefault(); $("#err").textContent = "Escolha um tamanho para continuar."; $("#sizes .sz").focus(); }
+/* leva a escolha para o provador */
+const frame = $("#studioFrame");
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-look]"); if (!a) return;
+  const send = () => frame.contentWindow && frame.contentWindow.postMessage({ look: a.dataset.look }, "*");
+  if (frame.getAttribute("loading") === "lazy") { frame.removeAttribute("loading"); }
+  send(); frame.addEventListener("load", send, { once: true }); setTimeout(send, 900);
 });
-$$(".wa").forEach(a => a.href = wa("Olá, Saeculum! Vi o site e quero saber mais sobre a coleção Æternvm."));
 
-$("#lgrid").innerHTML = LOOKS.map((src, i) => `<figure><img src="${src}" alt="Foto da campanha Saeculum Æternvm ${i + 1}" loading="lazy" width="960" height="960"></figure>`).join("");
-setFit(2);
-import("./chat.js?v=6");
+/* ===== Letreiro fatiado: a metade de baixo desliza com a rolagem da própria seção ===== */
+const slices = $$(".slice");
+function slide() {
+  if (reduce) return;
+  for (const el of slices) {
+    const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
+    const p = clamp(1 - (r.top + r.height / 2) / innerHeight, 0, 1);
+    el.style.setProperty("--s", `${(p - .5) * -8}vw`);
+  }
+}
+addEventListener("scroll", slide, { passive: true }); slide();
+
+/* ===== Cabeçalho claro sobre a pedra ===== */
+const topEl = $("#top");
+function headerTone() {
+  const y = 34; let light = false;
+  for (const s of $$(".stone")) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { light = true; break; } }
+  topEl.classList.toggle("light", light);
+  const heroEnd = hero.offsetTop + hero.offsetHeight - 40;
+  topEl.classList.toggle("dim", !light && scrollY > heroEnd);
+}
+addEventListener("scroll", headerTone, { passive: true }); headerTone();
+
+/* ===== Lookbook ===== */
+const FIG = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+$("#lgrid").innerHTML = LOOKS.map((src, i) => `<figure data-fig="FIG. ${FIG[i]}"><img src="${src}" alt="Campanha Saeculum Æternvm, foto ${i + 1}" loading="lazy" width="960" height="960"></figure>`).join("");
+
+/* ===== WhatsApp e horário ===== */
+const wa = text => `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(text)}`;
+$$(".wa").forEach(a => a.href = wa("Olá, Saeculum! Vi o site e quero saber mais sobre a coleção Æternvm."));
+{ const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", weekday: "short", hour: "numeric", hour12: false }).formatToParts(new Date());
+  const wd = p.find(x => x.type === "weekday").value, h = +p.find(x => x.type === "hour").value;
+  $("#nowOpen").textContent = !["Sat", "Sun"].includes(wd) && h >= 9 && h < 18 ? "Aberta" : "Fechada"; }
+
+import("./chat.js?v=8");
+
+/* ===== Abertura: o nome sobe letra por letra enquanto o vídeo carrega ===== */
+{ const intro = $("#intro");
+  if (reduce || sessionStorage.getItem("sae-intro")) intro.classList.add("gone");
+  else {
+    document.documentElement.style.overflow = "hidden"; const t0 = performance.now();
+    (function tick() { // no máximo ~1,4 s: o contador anda pelo tempo, os quadros carregam por trás
+      const k = Math.min(1, (performance.now() - t0) / 1300), pct = Math.round((1 - Math.pow(1 - k, 2)) * 100);
+      $("#introNum").textContent = String(pct).padStart(3, "0");
+      if (k < 1) return requestAnimationFrame(tick);
+      setTimeout(() => { intro.classList.add("out"); document.documentElement.style.overflow = ""; sessionStorage.setItem("sae-intro", 1); setTimeout(() => intro.classList.add("gone"), 1200); }, 120);
+    })();
+  }
+}
+
+/* ===== Giro 360: as fotos reais do manequim, arrastando ===== */
+{ const M = 90, imgs = [], box = $("#spinbox"), c = $("#spin"), g = c.getContext("2d");
+  let pos = 0, vel = 0, drag = null, seen = false, cw = 0, ch = 0;
+  const get = i => { i = ((i % M) + M) % M; if (!imgs[i]) { const im = new Image(); im.src = `assets/giro360/${String(i).padStart(2, "0")}.webp`; im.onload = paint; imgs[i] = im; } return imgs[i]; };
+  function fit() { const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cw = r.width; ch = r.height; c.width = cw * d; c.height = ch * d; g.setTransform(d, 0, 0, d, 0, 0); paint(); }
+  function paint() {
+    const i = Math.round(pos), want = ((i % M) + M) % M; let im = get(want);
+    if (!im.complete || !im.naturalWidth) { for (let k = 1; k < M; k++) { const j = imgs[(want + k) % M]; if (j && j.complete && j.naturalWidth) { im = j; break; } } }
+    if (!im.complete || !im.naturalWidth) return;
+    g.clearRect(0, 0, cw, ch); const h = ch * 1.02, w = h * .5625; g.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+    const rr = Math.min(w * .62, ch * .5), grd = g.createRadialGradient(cw / 2, ch * .5, rr * .55, cw / 2, ch * .5, rr); grd.addColorStop(0, "#000"); grd.addColorStop(1, "rgba(0,0,0,0)");
+    g.globalCompositeOperation = "destination-in"; g.fillStyle = grd; g.fillRect(0, 0, cw, ch); g.globalCompositeOperation = "source-over";
+    const deg = Math.round(want / M * 360); $("#deg").textContent = String(deg).padStart(3, "0") + "°"; box.setAttribute("aria-valuenow", deg);
+    const a = want / M * Math.PI * 2; $("#orbDot").setAttribute("cx", 200 + Math.sin(a) * 196); $("#orbDot").setAttribute("cy", 40 + Math.cos(a) * 36);
+  }
+  function loop() { if (!drag) { vel *= .94; pos += vel + (seen && !reduce ? .12 : 0); } paint(); requestAnimationFrame(loop); }
+  box.addEventListener("pointerdown", e => { drag = { x: e.clientX, p: pos, t: performance.now() }; box.setPointerCapture(e.pointerId); });
+  box.addEventListener("pointermove", e => { if (!drag) return; const np = drag.p - (e.clientX - drag.x) / 6; vel = np - pos; pos = np; });
+  ["pointerup", "pointercancel"].forEach(t => box.addEventListener(t, () => { drag = null; }));
+  box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { pos -= 3; e.preventDefault(); } if (e.key === "ArrowRight") { pos += 3; e.preventDefault(); } });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) { seen = true; for (let i = 0; i < M; i++) get(i); fit(); requestAnimationFrame(loop); } }, { rootMargin: "300px" }).observe(box);
+  addEventListener("resize", fit);
+}
+
+/* ===== Manifesto: as palavras acendem com a rolagem ===== */
+{ const big = $("#manBig");
+  big.querySelectorAll("em").forEach(e => e.classList.add("w"));
+  for (const n of [...big.childNodes]) if (n.nodeType === 3) {
+    const f = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) f.append(t); else { const sp = document.createElement("span"); sp.className = "w"; sp.textContent = t; f.append(sp); } });
+    n.replaceWith(f);
+  }
+  big.querySelectorAll(".chip").forEach(c => c.classList.add("w"));
+  const ws = [...big.querySelectorAll(".w")];
+  const lit = () => { const line = innerHeight * .72; ws.forEach(w => w.classList.toggle("lit", reduce || w.getBoundingClientRect().top < line)); };
+  addEventListener("scroll", lit, { passive: true }); lit();
+}
+
+/* ===== Lookbook: cada foto se revela ao entrar, com leve profundidade ===== */
+{ const figs = $$(".lgrid figure");
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .2 });
+  figs.forEach(f => io.observe(f));
+  addEventListener("scroll", () => { if (reduce) return; for (const f of figs) { const r = f.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue; f.style.setProperty("--py", `${((r.top + r.height / 2) / innerHeight - .5) * -24}px`); } }, { passive: true });
+}
+
+/* ===== Loja: o arco se desenha com a rolagem ===== */
+{ const path = $("#arch path"), len = Math.ceil(path.getTotalLength()), st = $("#loja");
+  path.style.setProperty("--len", len);
+  const draw = () => { const r = st.getBoundingClientRect(); path.style.setProperty("--draw", reduce ? 1 : clamp((innerHeight - r.top) / (innerHeight * 1.1))); };
+  addEventListener("scroll", draw, { passive: true }); draw();
+}
+
+/* ===== Cursor que avisa o que dá para fazer (computador) ===== */
+if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  const cu = $("#cursor"), tx = $("#cursorTxt"); let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+  addEventListener("pointermove", e => { x = e.clientX; y = e.clientY;
+    const t = e.target.closest("[data-cursor], #spinbox, .lgrid figure");
+    const label = !t ? "" : t.id === "spinbox" ? "Girar" : t.dataset.cursor || "Ver";
+    cu.classList.toggle("big", !!label); tx.textContent = label; });
+  (function mv() { cx += (x - cx) * .2; cy += (y - cy) * .2; cu.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(mv); })();
+}
 
 /* quando o provador ocupa a tela, o cabeçalho e o chat do site saem da frente */
-{ const st = document.getElementById("studio");
-  if (st) new IntersectionObserver(([e]) => document.body.classList.toggle("in-studio", e.intersectionRatio > .6), { threshold: [0, .6, 1] }).observe(st); }
+new IntersectionObserver(([e]) => document.body.classList.toggle("in-studio", e.intersectionRatio > .6), { threshold: [0, .6, 1] }).observe($("#studio"));

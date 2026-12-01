@@ -1,5 +1,5 @@
 // Atendimento automático que leva para o WhatsApp da Saeculum
-import { STORE, PRODUCTS, FITS, SIZES } from "./data.js?v=6";
+import { STORE, PRODUCTS, FITS, SIZES } from "./data.js?v=8";
 
 const $ = s => document.querySelector(s);
 const fab = $("#cfab"), panel = $("#cpanel"), body = $("#cbody"), nudge = $("#cnudge"), dot = $("#cdot");
@@ -116,6 +116,7 @@ let shown = false;
 function talvez() {
   const hero = document.querySelector("#topo");
   if (shown || started || scrollY < hero.offsetTop + hero.offsetHeight - innerHeight * .5) return;
-  shown = true; setTimeout(() => { if (panel.hidden && !started) { nudge.hidden = false; dot.hidden = false; } }, 2500);
+  shown = true; if (sessionStorage.getItem("sae-nudge")) return; sessionStorage.setItem("sae-nudge", 1);
+  setTimeout(() => { if (panel.hidden && !started) { nudge.hidden = false; setTimeout(() => nudge.hidden = true, 5000); } }, 20000);
 }
 addEventListener("scroll", talvez, { passive: true });
