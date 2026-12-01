@@ -1,16 +1,16 @@
-import { STORE, PRODUCTS, FITS, SIZES, LOOKS } from "./data.js";
+import { STORE, PRODUCTS, FITS, SIZES, LOOKS } from "./data.js?v=3";
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const FRONT = "assets/shirts/front.webp";
+const FRONT = "assets/camisas/front.webp";
 const ROM = ["I", "II", "III", "IV", "V", "VI"];
 
 /* ===== Abertura: camiseta real girando com a rolagem ===== */
 const N = 180, frames = new Array(N);
 const cv = $("#seq"), ctx = cv.getContext("2d"), hero = $("#topo"), caps = $$(".cap");
 let want = 0, shown = -1, capIdx = 0, W = 0, H = 0;
-function load(i) { if (frames[i]) return; const im = new Image(); im.decoding = "async"; im.src = `assets/giro/${String(i).padStart(3, "0")}.webp`; frames[i] = im; im.onload = () => { if (Math.abs(i - want) < 3) draw(); }; }
+function load(i) { if (frames[i]) return; const im = new Image(); im.decoding = "async"; im.src = `assets/giro2/${String(i).padStart(3, "0")}.webp`; frames[i] = im; im.onload = () => { if (Math.abs(i - want) < 3) draw(); }; }
 load(0); // primeiro quadro na hora; o resto em ordem, sem travar a página
 let next = 1; (function more() { for (let k = 0; k < 6 && next < N; k++) load(next++); if (next < N) setTimeout(more, 60); })();
 
@@ -88,4 +88,4 @@ $$(".wa").forEach(a => a.href = wa("Olá, Saeculum! Vi o site e quero saber mais
 
 $("#lgrid").innerHTML = LOOKS.map((src, i) => `<figure><img src="${src}" alt="Foto da campanha Saeculum Æternvm ${i + 1}" loading="lazy" width="960" height="960"></figure>`).join("");
 setFit(2);
-import("./chat.js");
+import("./chat.js?v=3");
