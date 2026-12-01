@@ -4,10 +4,10 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FRONT = "assets/shirts/front.webp";
-const ROM = ["I", "II", "III"];
+const ROM = ["I", "II", "III", "IV", "V", "VI"];
 
 /* ===== Abertura: camiseta real girando com a rolagem ===== */
-const N = 95, frames = new Array(N);
+const N = 120, frames = new Array(N);
 const cv = $("#seq"), ctx = cv.getContext("2d"), hero = $("#topo"), caps = $$(".cap");
 let want = 0, shown = -1, capIdx = 0, W = 0, H = 0;
 function load(i) { if (frames[i]) return; const im = new Image(); im.decoding = "async"; im.src = `assets/giro/${String(i).padStart(3, "0")}.webp`; frames[i] = im; im.onload = () => { if (Math.abs(i - want) < 3) draw(); }; }
@@ -23,8 +23,9 @@ function draw() {
   const im = pick(want); if (!im) return;
   ctx.clearRect(0, 0, W, H);
   const mobile = W / H < .8, ar = im.naturalWidth / im.naturalHeight;
-  const h = mobile ? Math.min(H * .66, W / ar * 1.05) : H * .94, w = h * ar;
-  const x = mobile ? (W - w) / 2 : W * .63 - w / 2, y = mobile ? H * .115 : H - h;
+  let w, h, x, y;
+  if (mobile) { w = Math.max(W, H * ar); h = w / ar; x = (W - w) / 2; y = Math.min(0, (H - h) * .35); }
+  else { h = H; w = h * ar; x = W * .64 - w / 2; y = 0; }
   ctx.drawImage(im, x, y, w, h);
   shown = want;
 }
@@ -32,8 +33,8 @@ function onScroll() {
   const p = clamp((scrollY - hero.offsetTop) / (hero.offsetHeight - innerHeight));
   want = Math.round(p * (N - 1));
   if (want !== shown) draw();
-  const ci = p < .3 ? 0 : p < .78 ? 1 : 2;
-  if (ci !== capIdx) { caps[capIdx].classList.remove("on"); caps[ci].classList.add("on"); capIdx = ci; $("#specNum").textContent = `${ROM[ci]} / III`; }
+  const t = p * 12, ci = t < 1.45 ? 0 : t < 2.9 ? 1 : t < 5.2 ? 2 : t < 6.95 ? 3 : t < 9.7 ? 4 : 5;
+  if (ci !== capIdx) { caps[capIdx].classList.remove("on"); caps[ci].classList.add("on"); capIdx = ci; $("#specNum").textContent = `${ROM[ci]} / VI`; }
   $("#barFill").style.transform = `scaleX(${p})`;
   if (!reduce) $("#word").style.transform = `translateX(${(.5 - p) * 40}%)`;
 }
@@ -87,3 +88,4 @@ $$(".wa").forEach(a => a.href = wa("Olá, Saeculum! Vi o site e quero saber mais
 
 $("#lgrid").innerHTML = LOOKS.map((src, i) => `<figure><img src="${src}" alt="Foto da campanha Saeculum Æternvm ${i + 1}" loading="lazy" width="960" height="960"></figure>`).join("");
 setFit(2);
+import("./chat.js");

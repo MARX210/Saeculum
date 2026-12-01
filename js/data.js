@@ -6,11 +6,12 @@ export const STORE = {
   endereco: "Rua Ponta Grossa, 2233, Edifício Pompeia, Francisco Beltrão - PR"
 };
 
-// Estampas da coleção
+// Estampas da coleção (back = foto das costas)
 export const PRODUCTS = [
   { id: "encontro", n: "01", name: "O Encontro", theme: "Conexão, dualidade e humanidade.", back: "assets/shirts/back_encontro.webp" },
   { id: "portal", n: "02", name: "O Portal", theme: "Passagem, transformação e renascimento.", back: "assets/shirts/back_portal.webp" },
-  { id: "palavra", n: "03", name: "A Palavra", theme: "Identidade, ideia e permanência.", back: "assets/shirts/back_palavra.webp" }
+  { id: "palavra", n: "03", name: "A Palavra", theme: "Identidade, ideia e permanência.", back: "assets/shirts/back_palavra.webp" },
+  { id: "saeculum", n: "04", name: "Saeculum", theme: "A estátua. Nova estampa da coleção.", back: "assets/shirts/back_saeculum.webp" }
 ];
 
 // Modelagens
