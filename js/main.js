@@ -1,4 +1,4 @@
-import { STORE, PRODUCTS, FITS, SIZES, LOOKS } from "./data.js?v=3";
+import { STORE, PRODUCTS, FITS, SIZES, LOOKS } from "./data.js?v=4";
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -10,7 +10,7 @@ const ROM = ["I", "II", "III", "IV", "V", "VI"];
 const N = 180, frames = new Array(N);
 const cv = $("#seq"), ctx = cv.getContext("2d"), hero = $("#topo"), caps = $$(".cap");
 let want = 0, shown = -1, capIdx = 0, W = 0, H = 0;
-function load(i) { if (frames[i]) return; const im = new Image(); im.decoding = "async"; im.src = `assets/giro2/${String(i).padStart(3, "0")}.webp`; frames[i] = im; im.onload = () => { if (Math.abs(i - want) < 3) draw(); }; }
+function load(i) { if (frames[i]) return; const im = new Image(); im.decoding = "async"; im.src = `assets/giro3/${String(i).padStart(3, "0")}.webp`; frames[i] = im; im.onload = () => { if (Math.abs(i - want) < 3) draw(); }; }
 load(0); // primeiro quadro na hora; o resto em ordem, sem travar a página
 let next = 1; (function more() { for (let k = 0; k < 6 && next < N; k++) load(next++); if (next < N) setTimeout(more, 60); })();
 
@@ -27,6 +27,11 @@ function draw() {
   if (mobile) { w = Math.max(W, H * ar); h = w / ar; x = (W - w) / 2; y = Math.min(0, (H - h) * .35); }
   else { h = H; w = h * ar; x = W * .64 - w / 2; y = 0; }
   ctx.drawImage(im, x, y, w, h);
+  if (!mobile) { // bordas do quadro somem no fundo, sem "caixa" em volta da camiseta
+    const g = ctx.createLinearGradient(x, 0, x + w, 0);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(.1, "#000"); g.addColorStop(.9, "#000"); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalCompositeOperation = "destination-in"; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "source-over";
+  }
   shown = want;
 }
 function onScroll() {
@@ -88,4 +93,4 @@ $$(".wa").forEach(a => a.href = wa("Olá, Saeculum! Vi o site e quero saber mais
 
 $("#lgrid").innerHTML = LOOKS.map((src, i) => `<figure><img src="${src}" alt="Foto da campanha Saeculum Æternvm ${i + 1}" loading="lazy" width="960" height="960"></figure>`).join("");
 setFit(2);
-import("./chat.js?v=3");
+import("./chat.js?v=4");
