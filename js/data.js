@@ -10,7 +10,8 @@ export const STORE = {
 export const PRODUCTS = [
   { id: "encontro", n: "01", name: "O Encontro", theme: "Conexão, dualidade e humanidade.", back: "assets/shirts/back_encontro.webp" },
   { id: "portal", n: "02", name: "O Portal", theme: "Passagem, transformação e renascimento.", back: "assets/shirts/back_portal.webp" },
-  { id: "saeculum", n: "03", name: "Saeculum", theme: "A estátua. Nova estampa da coleção.", back: "assets/shirts/back_saeculum.webp" }
+  { id: "palavra", n: "03", name: "A Palavra", theme: "Identidade, ideia e permanência.", back: "assets/shirts/back_palavra.webp" },
+  { id: "saeculum", n: "04", name: "Saeculum", theme: "A estátua. Nova estampa da coleção.", back: "assets/shirts/back_saeculum.webp" }
 ];
 
 // Modelagens
@@ -22,3 +23,6 @@ export const FITS = [
 
 export const SIZES = ["P", "M", "G", "GG", "XG"];
 
+
+// Fotos do lookbook (assets/look/0.webp a 8.webp)
+export const LOOKS = [0, 3, 4, 8, 6, 7, 5, 2, 1].map(i => `assets/look/${i}.webp`);
