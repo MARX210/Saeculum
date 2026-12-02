@@ -29,11 +29,15 @@ function draw() {
   const mobile = W / H < .8, ar = im.naturalWidth / im.naturalHeight;
   let w, h, x, y;
   if (mobile) { h = H * .78; w = h * ar; x = (W - w) / 2; y = H * .03; } // fundo creme do quadro = fundo da página, não precisa cobrir
-  else { h = H; w = h * ar; x = W * .64 - w / 2; y = 0; }
+  else { // computador: camiseta abaixo do nome, sem encostar nas letras
+    const top = parseFloat(getComputedStyle(document.querySelector(".spec")).top) || H * .34;
+    h = Math.min(H * 1.06, (H - top) / .62); w = h * ar; x = W * .64 - w / 2; y = Math.max(top - h * .25, H - h * .9);
+  }
   ctx.drawImage(im, x, y, w, h);
-  if (!mobile) { // bordas do quadro somem no fundo, sem "caixa" em volta da camiseta
-    const g = ctx.createLinearGradient(x, 0, x + w, 0);
-    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(.1, "#000"); g.addColorStop(.9, "#000"); g.addColorStop(1, "rgba(0,0,0,0)");
+  if (!mobile) { // o fundo do quadro some no creme da página: nenhuma borda ou caixa
+    // as laterais do quadro já têm a cor exata da página; só o alto e o pé precisam sumir
+    const g = ctx.createLinearGradient(0, y, 0, y + h);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(.2, "#000"); g.addColorStop(.86, "#000"); g.addColorStop(1, "rgba(0,0,0,0)");
     ctx.globalCompositeOperation = "destination-in"; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "source-over";
   }
   shown = want;

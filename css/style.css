@@ -485,3 +485,6 @@ tbody tr.hi th{color:var(--orange)}
 .manifesto .inv,.manifesto .mcols .sign{color:#B9502B}
 .manifesto .mcols{border-top-color:rgba(42,33,27,.2)}
 .manifesto .big .w{opacity:.22}.manifesto .big .w.lit{opacity:1}
+@media(min-width:900px) and (min-aspect-ratio:4/5){.word span{font-size:15vw}.spec{top:calc(clamp(70px,12vh,120px) + 15vw*.82 + 16px)}.caps{max-width:520px}}
+@media(min-width:900px) and (min-aspect-ratio:4/5){.caps{max-width:min(46vw,680px)}.cap h1,.cap h2{font-size:clamp(3rem,5.6vw,6rem)}}
+@media(min-width:900px) and (min-aspect-ratio:4/5){.stage::after{display:none}}
