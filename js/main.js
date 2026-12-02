@@ -10,7 +10,7 @@ const ROM = ["I", "II", "III", "IV", "V", "VI"];
 const N = 180, frames = new Array(N);
 const cv = $("#seq"), ctx = cv.getContext("2d"), hero = $("#topo"), caps = $$(".cap");
 let want = 0, shown = -1, capIdx = 0, W = 0, H = 0;
-function load(i) { if (frames[i]) return; const im = new Image(); im.decoding = "async"; im.src = `assets/giro5/${String(i).padStart(3, "0")}.webp`; frames[i] = im; im.onload = () => { if (Math.abs(i - want) < 3) draw(); }; }
+function load(i) { if (frames[i]) return; const im = new Image(); im.decoding = "async"; im.src = `assets/giro6/${String(i).padStart(3, "0")}.webp`; frames[i] = im; im.onload = () => { if (Math.abs(i - want) < 3) draw(); }; }
 // primeiro quadro na hora; o resto só depois dele, em lotes pequenos (celular tem poucas conexões)
 let next = 1; function more() { let busy = 0; for (let i = 1; i < next; i++) if (!frames[i].complete) busy++;
   for (let k = busy; k < 4 && next < N; k++) load(next++); if (next < N) setTimeout(more, 90); }
@@ -28,7 +28,7 @@ function draw() {
   ctx.clearRect(0, 0, W, H); ctx.imageSmoothingQuality = "high";
   const mobile = W / H < .8, ar = im.naturalWidth / im.naturalHeight;
   let w, h, x, y;
-  if (mobile) { w = Math.max(W, H * ar); h = w / ar; x = (W - w) / 2; y = Math.min(0, (H - h) * .35); }
+  if (mobile) { h = H * .78; w = h * ar; x = (W - w) / 2; y = H * .03; } // fundo creme do quadro = fundo da página, não precisa cobrir
   else { h = H; w = h * ar; x = W * .64 - w / 2; y = 0; }
   ctx.drawImage(im, x, y, w, h);
   if (!mobile) { // bordas do quadro somem no fundo, sem "caixa" em volta da camiseta
@@ -108,7 +108,7 @@ addEventListener("scroll", slide, { passive: true }); slide();
 const topEl = $("#top");
 function headerTone() {
   const y = 34; let light = false;
-  for (const s of $$(".stone")) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { light = true; break; } }
+  for (const s of $$(".stone, #topo")) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { light = true; break; } }
   topEl.classList.toggle("light", light);
   const heroEnd = hero.offsetTop + hero.offsetHeight - 40;
   topEl.classList.toggle("dim", !light && scrollY > heroEnd);

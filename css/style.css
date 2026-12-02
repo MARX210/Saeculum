@@ -455,7 +455,7 @@ tbody tr.hi th{color:var(--orange)}
 .ring{transform:none!important;transform-style:flat}
 .face{transform:none;will-change:transform,opacity}
 .tph{opacity:0}
-@media(max-width:899px),(max-aspect-ratio:4/5){.stage{background:#0e0b09 url(../assets/giro5/000.webp) 50% 35%/cover no-repeat}}
+@media(max-width:899px),(max-aspect-ratio:4/5){.stage{background:#0e0b09 url(../assets/giro6/000.webp) 50% 35%/cover no-repeat}}
 
 /* ===== paleta Pergaminho & Terracota ===== */
 .manifesto{color:#F6EFE3}
@@ -466,3 +466,16 @@ tbody tr.hi th{color:var(--orange)}
 .top.light{background:rgba(239,230,214,.97)}
 .top.dim{background:rgba(34,26,21,.97)}
 .stone::before{opacity:.6}
+
+/* ===== topo claro: fundo creme como a letra, textos café ===== */
+.stage{background:#EFE6D6}
+@media(max-width:899px),(max-aspect-ratio:4/5){.stage{background:#EFE6D6 url(../assets/giro6/000.webp) 50% 35%/cover no-repeat}}
+.stage::after{background:linear-gradient(rgba(239,230,214,0),rgba(239,230,214,.94) 70%)}
+.word span{color:var(--ink)}
+.spec{color:var(--ink)}
+.cap h1,.cap h2{color:var(--ink)}
+.cap p:not(.inv){color:var(--ink);opacity:.78}
+.bar{background:rgba(42,33,27,.15)}.bar i{background:var(--ink)}
+.hero{background:#EFE6D6}
+@media(max-width:899px),(max-aspect-ratio:4/5){.stage{background:#EFE6D6 url(../assets/giro6/000.webp) 50% 3svh/auto 78svh no-repeat}}
+.stage::after{height:22%;background:linear-gradient(rgba(239,230,214,0),rgba(239,230,214,.9))}
