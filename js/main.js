@@ -10,7 +10,7 @@ const ROM = ["I", "II", "III", "IV", "V", "VI"];
 const N = 180, frames = new Array(N);
 const cv = $("#seq"), ctx = cv.getContext("2d"), hero = $("#topo"), caps = $$(".cap");
 let want = 0, shown = -1, capIdx = 0, W = 0, H = 0;
-function load(i) { if (frames[i]) return; const im = new Image(); im.decoding = "async"; im.src = `assets/giro6/${String(i).padStart(3, "0")}.webp`; frames[i] = im; im.onload = () => { if (Math.abs(i - want) < 3) draw(); }; }
+function load(i) { if (frames[i]) return; const im = new Image(); im.decoding = "async"; im.src = `assets/giro7/${String(i).padStart(3, "0")}.webp`; frames[i] = im; im.onload = () => { if (Math.abs(i - want) < 3) draw(); }; }
 // primeiro quadro na hora; o resto só depois dele, em lotes pequenos (celular tem poucas conexões)
 let next = 1; function more() { let busy = 0; for (let i = 1; i < next; i++) if (!frames[i].complete) busy++;
   for (let k = busy; k < 4 && next < N; k++) load(next++); if (next < N) setTimeout(more, 90); }

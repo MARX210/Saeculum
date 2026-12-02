@@ -5,7 +5,7 @@
 @font-face{font-family:Pop;font-weight:500;src:url(../assets/fonts/poppins-latin-500-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Pop;font-weight:600;src:url(../assets/fonts/poppins-latin-600-normal.woff2) format("woff2");font-display:swap}
 :root{
-  --black:#221A15;--char:#2E241E;--stone:#EFE6D6;--stone2:#E3D6C0;--ink:#2A211B;--cream:#F3EBDD;--mute:#7A6A58;--mute-d:#B3A390;--red:#B9502B;--orange:#B9502B;
+  --black:#221A15;--char:#2E241E;--stone:#EADCC2;--stone2:#DFCEB0;--ink:#2A211B;--cream:#F3EBDD;--mute:#7A6A58;--mute-d:#B3A390;--red:#B9502B;--orange:#B9502B;
   --serif:Disp,system-ui,sans-serif;--mono:Pop,system-ui,sans-serif;--sans:Pop,system-ui,sans-serif;
   --pad:20px;--eo:cubic-bezier(.23,1,.32,1);--safe:env(safe-area-inset-bottom,0px);--line:rgba(23,20,17,.18);--line-d:rgba(239,230,212,.16);
 }
@@ -448,14 +448,14 @@ tbody tr.hi th{color:var(--orange)}
 /* correções da revisão */
 .face{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .top.dim{background:rgba(34,26,21,.97)}
-.top.light{background:rgba(239,228,214,.97)}
+.top.light{background:rgba(234,220,194,.97)}
 @media(max-width:899px){.bar{left:var(--pad);right:auto}}
 .spin{min-height:auto;padding-bottom:40px}
 .spinbox{min-height:min(118vw,600px)}
 .ring{transform:none!important;transform-style:flat}
 .face{transform:none;will-change:transform,opacity}
 .tph{opacity:0}
-@media(max-width:899px),(max-aspect-ratio:4/5){.stage{background:#0e0b09 url(../assets/giro6/000.webp) 50% 35%/cover no-repeat}}
+@media(max-width:899px),(max-aspect-ratio:4/5){.stage{background:#0e0b09 url(../assets/giro7/000.webp) 50% 35%/cover no-repeat}}
 
 /* ===== paleta Pergaminho & Terracota ===== */
 .manifesto{color:#F6EFE3}
@@ -463,24 +463,24 @@ tbody tr.hi th{color:var(--orange)}
 .manifesto .inv,.manifesto .mcols .sign{color:#F6EFE3}
 .manifesto .mcols{border-top-color:rgba(246,239,227,.35)}
 .btn,.btn.light,.stone .btn,.tbtn:hover,.cfab,.sizepick button.on{color:#F6EFE3}
-.top.light{background:rgba(239,230,214,.97)}
+.top.light{background:rgba(234,220,194,.97)}
 .top.dim{background:rgba(34,26,21,.97)}
 .stone::before{opacity:.6}
 
 /* ===== topo claro: fundo creme como a letra, textos café ===== */
-.stage{background:#EFE6D6}
-@media(max-width:899px),(max-aspect-ratio:4/5){.stage{background:#EFE6D6 url(../assets/giro6/000.webp) 50% 35%/cover no-repeat}}
-.stage::after{background:linear-gradient(rgba(239,230,214,0),rgba(239,230,214,.94) 70%)}
+.stage{background:#EADCC2}
+@media(max-width:899px),(max-aspect-ratio:4/5){.stage{background:#EADCC2 url(../assets/giro7/000.webp) 50% 35%/cover no-repeat}}
+.stage::after{background:linear-gradient(rgba(234,220,194,0),rgba(234,220,194,.94) 70%)}
 .word span{color:var(--ink)}
 .spec{color:var(--ink)}
 .cap h1,.cap h2{color:var(--ink)}
 .cap p:not(.inv){color:var(--ink);opacity:.78}
 .bar{background:rgba(42,33,27,.15)}.bar i{background:var(--ink)}
-.hero{background:#EFE6D6}
-@media(max-width:899px),(max-aspect-ratio:4/5){.stage{background:#EFE6D6 url(../assets/giro6/000.webp) 50% 3svh/auto 78svh no-repeat}}
-.stage::after{height:22%;background:linear-gradient(rgba(239,230,214,0),rgba(239,230,214,.9))}
+.hero{background:#EADCC2}
+@media(max-width:899px),(max-aspect-ratio:4/5){.stage{background:#EADCC2 url(../assets/giro7/000.webp) 50% 3svh/auto 78svh no-repeat}}
+.stage::after{height:22%;background:linear-gradient(rgba(234,220,194,0),rgba(234,220,194,.9))}
 /* manifesto mais suave: areia com café, terracota só nos destaques */
-.manifesto{background:#E4D6C0;color:#2A211B}
+.manifesto{background:#DFCCAB;color:#2A211B}
 .manifesto em{color:#B9502B}
 .manifesto .inv,.manifesto .mcols .sign{color:#B9502B}
 .manifesto .mcols{border-top-color:rgba(42,33,27,.2)}
