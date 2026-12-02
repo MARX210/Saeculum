@@ -479,3 +479,9 @@ tbody tr.hi th{color:var(--orange)}
 .hero{background:#EFE6D6}
 @media(max-width:899px),(max-aspect-ratio:4/5){.stage{background:#EFE6D6 url(../assets/giro6/000.webp) 50% 3svh/auto 78svh no-repeat}}
 .stage::after{height:22%;background:linear-gradient(rgba(239,230,214,0),rgba(239,230,214,.9))}
+/* manifesto mais suave: areia com café, terracota só nos destaques */
+.manifesto{background:#E4D6C0;color:#2A211B}
+.manifesto em{color:#B9502B}
+.manifesto .inv,.manifesto .mcols .sign{color:#B9502B}
+.manifesto .mcols{border-top-color:rgba(42,33,27,.2)}
+.manifesto .big .w{opacity:.22}.manifesto .big .w.lit{opacity:1}
