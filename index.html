@@ -6,11 +6,11 @@
 <title>Saeculum Supply · Coleção Æternvm</title>
 <meta name="description" content="Saeculum Supply: streetwear de Francisco Beltrão, PR. Coleção Saecvlvm Æternvm, edições limitadas, envio para todo o Brasil. Veja além. Vista Saeculum.">
 <meta property="og:title" content="Saeculum Supply · Coleção Æternvm"><meta property="og:description" content="Entre o eterno e o agora. Quatro estampas, três modelagens."><meta property="og:type" content="website"><meta property="og:image" content="assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c0b0a">
+<meta name="theme-color" content="#232221">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a1220'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' text-anchor='middle' fill='%23e9dcc4'%3EΣ%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="preload" href="assets/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=10">
 <link rel="preload" href="assets/giro5/000.webp" as="image" fetchpriority="high">
 </head>
 <body>
@@ -25,7 +25,7 @@
   <nav aria-label="Seções">
     <a href="#catalogo">Catálogo</a><a href="#giro">360°</a><a href="#colecao">Provador</a><a href="#lookbook">Lookbook</a><a href="#loja">Loja</a>
   </nav>
-  <a class="tbtn wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="tbtn wa" href="#" target="_blank" rel="noopener">Fale conosco</a>
 </header>
 
 <main>
@@ -33,7 +33,7 @@
   <div class="stage">
     <div class="word" aria-hidden="true"><span id="word">SAECVLVM</span></div>
     <canvas id="seq" aria-label="As camisetas da coleção Saeculum, uma estampa por vez" role="img"></canvas>
-    <div class="spec"><span>Coleção Æternvm · MMXXVII</span><span id="specNum">I / VI</span></div>
+    <div class="spec"><span>Coleção Æternvm<br>MMXXVII</span><span>Francisco Beltrão<br><b id="specNum">01/06</b></span></div>
     <div class="caps">
       <div class="cap on"><p class="inv">Inv. Nº 02 — Estampa</p><h1>O <em>Portal</em></h1><p>Camisetas de Francisco Beltrão. Passagem, transformação e renascimento.</p></div>
       <div class="cap"><p class="inv">Saecvlvm Æternvm</p><h2>Entre o <em>eterno</em> e o agora.</h2><p>A primeira coleção de 2027. Do interior, sem limites.</p></div>
@@ -86,7 +86,7 @@
     <p class="sub">Estampa, modelagem e tamanho. O pedido sai pronto para o WhatsApp.</p>
   </div>
   <div class="cards" id="cards" hidden></div>
-  <div class="studio" id="studio"><iframe id="studioFrame" src="monte/?embed=1&amp;v=8" title="Provador: monte a sua camiseta Saeculum" loading="lazy" allow="clipboard-write; web-share"></iframe></div>
+  <div class="studio" id="studio"><iframe id="studioFrame" src="monte/?embed=1&amp;v=9" title="Provador: monte a sua camiseta Saeculum" loading="lazy" allow="clipboard-write; web-share"></iframe></div>
 </section>
 
 <section id="manifesto" class="manifesto stone" aria-labelledby="manTitle">
@@ -101,14 +101,25 @@
   </div>
 </section>
 
-<section id="lookbook" class="look dark" aria-labelledby="lookTitle">
-  <div class="wrap shead"><p class="inv">Lookbook · Fig. I–IX</p><h2 id="lookTitle" class="display">Nas <em>ruas.</em></h2></div>
-  <div class="wrap"><div class="lgrid" id="lgrid"></div></div>
+<section id="lookbook" class="look dark tunnel" aria-labelledby="lookTitle">
+  <div class="tpin">
+    <div class="ttitle"><p class="inv">Lookbook · Fig. I–IX</p><h2 id="lookTitle" class="display">Nas <em>ruas.</em></h2></div>
+    <div class="tspace" id="tspace"><div class="tcam" id="tcam"></div></div>
+    <div class="tmeta"><span id="tfig">Fig. I</span><span>Role para atravessar</span></div>
+  </div>
+  <div class="visually-hidden" id="lgrid"></div>
 </section>
 
 <section id="medidas" class="sizesec stone" aria-labelledby="medTitle">
   <div class="wrap">
     <div class="shead"><p class="inv">Medidas · em centímetros</p><h2 id="medTitle" class="display">Tabela de <em>medidas.</em></h2></div>
+    <div class="sizegrid">
+    <div class="cloth" id="cloth" data-cursor="Girar">
+      <canvas id="clothGl" aria-label="Camiseta em 3D balançando como tecido; o tamanho muda com a escolha" role="img"></canvas>
+      <div class="sizepick" role="group" aria-label="Escolha o tamanho"><button data-sz="P">P</button><button data-sz="M">M</button><button data-sz="G" class="on">G</button><button data-sz="GG">GG</button><button data-sz="XG">XG</button></div>
+      <div class="clothmeta"><span id="clothName">O Portal</span><button id="clothNext" aria-label="Trocar a estampa">Trocar estampa →</button></div>
+    </div>
+    <div>
     <div class="tablewrap"><table>
       <thead><tr><th scope="col">Tam.</th><th scope="col">Regular</th><th scope="col">Boxy</th><th scope="col">Oversized</th></tr></thead>
       <tbody>
@@ -120,6 +131,7 @@
       </tbody>
     </table></div>
     <p class="note">Largura × altura da camiseta esticada. Confirme no WhatsApp antes de fechar o pedido.</p>
+    </div></div>
     <div class="faq" aria-labelledby="faqTitle">
       <h3 id="faqTitle" class="inv">Dúvidas</h3>
       <details><summary><b>I.</b> Como faço o pedido?</summary><p>Monte a sua no provador e toque em “Enviar no WhatsApp”. A mensagem já vai pronta com a estampa, a modelagem e o tamanho.</p></details>
@@ -172,6 +184,6 @@
   <button type="button" class="cfab" id="cfab" aria-label="Abrir atendimento pelo WhatsApp" aria-expanded="false"><svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8C29 8.7 23.2 3 16 3Zm0 23.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.4 10 10.1 5.4 16 5.4s10.6 4.6 10.6 10.4S21.9 26.5 16 26.5Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.5-.3Z"/></svg><span class="cdot" id="cdot" hidden>1</span></button>
 </div>
 
-<script type="module" src="js/main.js?v=8"></script>
+<script type="module" src="js/main.js?v=10"></script>
 </body>
 </html>
