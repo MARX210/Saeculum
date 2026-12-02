@@ -300,6 +300,17 @@ td.col{color:var(--ink)}
 }
 .embed .back,.embed [data-m=site]{display:none}
 .embed #lower{overscroll-behavior:auto}
+/* celular deitado: camiseta à esquerda, opções à direita */
+@media (orientation:landscape) and (max-height:520px) and (max-width:1023px){
+  #app{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;height:100svh}
+  #top{grid-column:1;grid-row:1;padding:8px 12px}
+  #logo img{height:22px}
+  #tabs{grid-column:2;grid-row:1;margin:8px 12px 0;align-self:center}
+  #stagebox{grid-column:1;grid-row:2/4;height:auto;margin:0}
+  #lower{grid-column:2;grid-row:2/4;padding-top:10px}
+  #profile{transform:scale(.9);transform-origin:0 0}
+  #ctrl{height:42px}
+}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>

@@ -488,3 +488,35 @@ tbody tr.hi th{color:var(--orange)}
 @media(min-width:900px) and (min-aspect-ratio:4/5){.word span{font-size:15vw}.spec{top:calc(clamp(70px,12vh,120px) + 15vw*.82 + 16px)}.caps{max-width:520px}}
 @media(min-width:900px) and (min-aspect-ratio:4/5){.caps{max-width:min(46vw,680px)}.cap h1,.cap h2{font-size:clamp(3rem,5.6vw,6rem)}}
 @media(min-width:900px) and (min-aspect-ratio:4/5){.stage::after{display:none}}
+
+/* ===== celular deitado (tela baixa e larga) ===== */
+@media (orientation:landscape) and (max-height:520px){
+  .top{padding:8px var(--pad)}
+  .top .logo img{height:24px}
+  .stage{background:#EADCC2!important}
+  .stage::after{display:none}
+  .word{padding-top:52px}
+  .word span{font-size:min(15vw,30vh)}
+  .spec{top:calc(52px + min(15vw,30vh)*.82 + 6px);font-size:11px}
+  .caps{left:var(--pad);right:auto;max-width:44vw;bottom:24px;min-height:0}
+  .cap .inv{font-size:10px;margin-bottom:6px}
+  .cap h1,.cap h2{font-size:min(11vh,6vw)}
+  .cap p:not(.inv){font-size:12px;margin-top:6px;max-width:34ch}
+  .cap .btn{min-height:38px;margin-top:10px;padding:0 18px;font-size:12px}
+  .bar{left:var(--pad);bottom:12px}
+  .display{font-size:min(13vh,8vw)}
+  .ringpin{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-content:center;column-gap:24px;padding-top:48px}
+  .catalog .shead{grid-column:1;width:auto;margin-left:var(--pad)}
+  .ring3d{grid-column:2;grid-row:1/3;--w:min(30vw,52vh);align-self:center;margin:0}
+  .ringinfo{grid-column:1;grid-row:2;width:auto;margin-left:var(--pad);align-self:start;margin-top:12px;min-height:0}
+  .ringinfo h3{font-size:min(10vh,6vw)}
+  .studio{height:100svh}
+  .manifesto .big{font-size:min(9vh,5.4vw)}
+  .tph{--w:min(36vh,30vw)}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .caps{width:min(40vw,420px);max-width:none}
+  .spec span:first-child{visibility:hidden}
+  .cap h1,.cap h2{font-size:min(10vh,5vw)}
+  .cap p:not(.inv){max-width:none}
+}
