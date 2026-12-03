@@ -10,68 +10,54 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a1220'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' text-anchor='middle' fill='%23e9dcc4'%3EΣ%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=14">
-<link rel="preload" href="assets/giro5/000.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/loja.css?v=1">
+<link rel="preload" href="assets/lookbook/0.webp" as="image" fetchpriority="high">
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-word"><span>S</span><span>A</span><span>E</span><span>C</span><span>V</span><span>L</span><span>V</span><span>M</span></div>
-  <div class="intro-meta"><span>Coleção Æternvm</span><span><b id="introNum">000</b> / 100</span></div>
-</div>
-<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorTxt"></span></div>
-<a class="skip" href="#catalogo">Pular para o catálogo</a>
-<header class="top" id="top">
-  <a class="logo" href="#topo" aria-label="Saeculum Supply, início"><img src="assets/logo.webp" alt="" width="617" height="199"></a>
-  <nav aria-label="Seções">
-    <a href="#catalogo">Catálogo</a><a href="#giro">360°</a><a href="#colecao">Provador</a><a href="#lookbook">Lookbook</a><a href="#loja">Loja</a>
-  </nav>
-  <a class="tbtn wa" href="#" target="_blank" rel="noopener">Fale conosco</a>
+<a class="skip" href="#favoritos">Pular para os produtos</a>
+<div class="ann" aria-label="Avisos"><div class="track"><span>✦ Edições limitadas</span><span>✦ Enviamos para todo o Brasil</span><span>✦ Pedidos pelo WhatsApp</span><span>✦ Coleção Æternvm MMXXVII</span><span>✦ Loja em Francisco Beltrão</span><span>✦ Edições limitadas</span><span>✦ Enviamos para todo o Brasil</span><span>✦ Pedidos pelo WhatsApp</span><span>✦ Coleção Æternvm MMXXVII</span><span>✦ Loja em Francisco Beltrão</span></div></div>
+
+<header class="hdr" id="hdr">
+  <div class="hside"><button class="hbtn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h11"/></svg></button><a class="hbtn" href="#giro" aria-label="Ver em 360 graus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></a></div>
+  <a class="logo" href="#" aria-label="Saeculum Supply, início"><img src="assets/logo.webp" alt="" width="617" height="199"></a>
+  <div class="hside r"><a class="hbtn" href="https://instagram.com/brand.saeculum" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg></a><a class="hbtn wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2.3 2 4.2 4.6 5l1.4-1.2-1.8-1.1-1 .6c-.8-.4-1.6-1.2-2-2l.6-1-1.1-1.8z"/></svg></a></div>
 </header>
 
+<nav class="drawer" id="drawer" aria-label="Menu" hidden>
+  <div class="dhead"><img src="assets/logo.webp" alt="Saeculum Supply" width="617" height="199"><button class="hbtn" id="menuClose" aria-label="Fechar menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <a href="#favoritos">Camisetas</a><a href="#life">Lookbook</a><a href="#giro">Giro 360°</a><a href="#provador">Monte a sua</a><a href="#medidas">Guia de medidas</a><a href="#rodape">Loja e contato</a>
+  <p class="dfoot">Rua Ponta Grossa, 2233 · Francisco Beltrão, PR<br>Seg a sex, 9h às 18h</p>
+</nav>
+
 <main>
-<section id="topo" class="hero" aria-label="Coleção Æternvm">
-  <div class="stage">
-    <div class="word" aria-hidden="true"><span id="word">SAECVLVM</span></div>
-    <canvas id="seq" aria-label="As camisetas da coleção Saeculum, uma estampa por vez" role="img"></canvas>
-    <div class="spec"><span>Coleção Æternvm<br>MMXXVII</span><span>Francisco Beltrão<br><b id="specNum">01/06</b></span></div>
-    <div class="caps">
-      <div class="cap on"><p class="inv">Inv. Nº 02 — Estampa</p><h1>O <em>Portal</em></h1><p>Camisetas de Francisco Beltrão. Passagem, transformação e renascimento.</p></div>
-      <div class="cap"><p class="inv">Saecvlvm Æternvm</p><h2>Entre o <em>eterno</em> e o agora.</h2><p>A primeira coleção de 2027. Do interior, sem limites.</p></div>
-      <div class="cap"><p class="inv">Inv. Nº 01 — Estampa</p><h2>O <em>Encontro</em></h2><p>Conexão, dualidade e humanidade.</p></div>
-      <div class="cap"><p class="inv">Inv. Nº 03 — Estampa</p><h2>A <em>Palavra</em></h2><p>Identidade, ideia e permanência.</p></div>
-      <div class="cap"><p class="inv">Inv. Nº 04 — Nova estampa</p><h2><em>Saeculum</em></h2><p>A estátua. Arte clássica em preto e creme.</p></div>
-      <div class="cap"><p class="inv">Saeculum Supply</p><h2>Veja além. <em>Vista Saeculum.</em></h2><a class="btn light" href="#catalogo">Ver o catálogo <i aria-hidden="true">→</i></a></div>
-    </div>
-    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+<section class="hero" id="topo" aria-labelledby="heroTitle">
+  <div class="hpics"><img class="hp a" src="assets/lookbook/0.webp" alt="Grupo usando as camisetas da coleção Æternvm" width="960" height="960" fetchpriority="high"><img class="hp b" src="assets/lookbook/6.webp" alt="Camisetas Saeculum nas ruas" width="960" height="960"></div>
+  <div class="hcopy">
+    <p class="kick">Coleção Æternvm · Edições limitadas</p>
+    <h1 id="heroTitle">ENTRE O ETERNO<br><em>E O AGORA</em></h1>
+    <p class="hsub">4 estampas · 3 modelagens · do P ao XG</p>
+    <a class="pill glass" href="#favoritos">Ver todas</a>
   </div>
 </section>
 
-<section id="era" class="era stone" aria-labelledby="eraTitle">
-  <div class="slice" id="slice1" aria-hidden="true"><span>SAECVLVM</span><span>SAECVLVM</span></div>
-  <div class="wrap">
-    <h2 id="eraTitle" class="display">Entre o <em>eterno</em><br>e o agora.</h2>
-    <dl class="ledger">
-      <div><dt>Origem</dt><dd>Francisco Beltrão, PR</dd></div>
-      <div><dt>Tiragem</dt><dd>Edições limitadas</dd></div>
-      <div><dt>Envio</dt><dd>Para todo o Brasil</dd></div>
-    </dl>
-  </div>
+<section class="sec" id="favoritos" aria-labelledby="favTitle">
+  <div class="shead"><h2 id="favTitle">Favoritos da Saeculum</h2><a class="more" href="#provador">Monte a sua</a></div>
+  <div class="grid" id="grid"></div>
 </section>
 
-<section id="catalogo" class="catalog stone" aria-labelledby="catTitle">
-  <div class="ringpin">
-    <div class="wrap shead"><p class="inv">Catálogo · <span id="ringIdx">Sala I</span> de IV</p><h2 id="catTitle" class="display">Quatro estampas. <em>Quatro salas.</em></h2></div>
-    <div class="ring3d" id="ring3d"><div class="ring" id="ring"></div></div>
-    <div class="wrap ringinfo" id="ringInfo" aria-live="polite"></div>
-  </div>
-  <ol class="visually-hidden" id="plates"></ol>
+<section class="sec life" id="life" aria-labelledby="lifeTitle">
+  <div class="shead"><h2 id="lifeTitle">Vista Saeculum</h2><a class="handle" href="https://instagram.com/brand.saeculum" target="_blank" rel="noopener">@brand.saeculum <span class="ok" aria-hidden="true">✓</span></a></div>
+  <div class="rail" id="rail"></div>
+  <div class="rbar"><i id="rbarFill"></i></div>
 </section>
 
-<section id="giro" class="spin dark" aria-labelledby="giroTitle">
-  <div class="wrap spinhead">
-    <p class="inv">Giro 360° · filmado no manequim</p>
-    <h2 id="giroTitle" class="display">Veja de <em>todos os lados.</em></h2>
-  </div>
+<section class="band" id="banner" aria-labelledby="bandTitle">
+  <img src="assets/lookbook/7.webp" alt="As quatro estampas na arara" width="960" height="960" loading="lazy">
+  <div class="bcopy"><p class="kick">Veja além</p><h2 id="bandTitle">Vista Saeculum.</h2></div>
+</section>
+
+<section class="sec giro" id="giro" aria-labelledby="giroTitle">
+  <div class="shead"><h2 id="giroTitle">Giro 360°</h2><span class="muted">filmado no manequim</span></div>
   <div class="spinbox" id="spinbox" role="slider" tabindex="0" aria-label="Girar a camiseta em 360 graus" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
     <canvas id="spin"></canvas>
     <svg class="orbitline" viewBox="0 0 400 80" aria-hidden="true"><ellipse cx="200" cy="40" rx="196" ry="36"/><circle id="orbDot" r="5" cx="200" cy="76"/></svg>
@@ -79,47 +65,19 @@
   </div>
 </section>
 
-<section id="colecao" class="shop dark" aria-labelledby="shopTitle">
-  <div class="wrap shead">
-    <p class="inv">Sala escura · Provador</p>
-    <h2 id="shopTitle" class="display">Monte <em>a sua.</em></h2>
-    <p class="sub">Estampa, modelagem e tamanho. O pedido sai pronto para o WhatsApp.</p>
-  </div>
-  <div class="cards" id="cards" hidden></div>
-  <div class="studio" id="studio"><iframe id="studioFrame" src="monte/?embed=1&amp;v=14" title="Provador: monte a sua camiseta Saeculum" loading="lazy" allow="clipboard-write; web-share"></iframe></div>
+<section class="sec" id="provador" aria-labelledby="provTitle">
+  <div class="shead"><h2 id="provTitle">Monte a sua</h2><span class="muted">estampa, modelagem e tamanho</span></div>
+  <div class="studio" id="studio"><iframe id="studioFrame" src="monte/?embed=1&amp;v=15" title="Provador: monte a sua camiseta Saeculum" loading="lazy" allow="clipboard-write; web-share"></iframe></div>
 </section>
 
-<section id="manifesto" class="manifesto stone" aria-labelledby="manTitle">
-  <div class="wrap">
-    <p class="inv">Manifesto</p>
-    <h2 id="manTitle" class="visually-hidden">Manifesto Saeculum</h2>
-    <p class="big" id="manBig">Nascemos de uma pergunta: como equilibrar o mundo que <em>imaginamos</em> <span class="chip" style="background-image:url(assets/recortes/portal.webp)"></span> com a realidade que <em>vivemos</em> <span class="chip wide" style="background-image:url(assets/recortes/encontro.webp)"></span>?</p>
-    <div class="mcols">
-      <p>Cada peça é um convite para ver além do óbvio. Para questionar. Para expandir sua consciência.</p>
-      <p class="sign">Veja além.<br>Vista Saeculum.</p>
-    </div>
-  </div>
-</section>
-
-<section id="lookbook" class="look dark tunnel" aria-labelledby="lookTitle">
-  <div class="tpin">
-    <div class="ttitle"><p class="inv">Lookbook · Fig. I–IX</p><h2 id="lookTitle" class="display">Nas <em>ruas.</em></h2></div>
-    <div class="tspace" id="tspace"><div class="tcam" id="tcam"></div></div>
-    <div class="tmeta"><span id="tfig">Fig. I</span><span>Role para atravessar</span></div>
-  </div>
-  <div class="visually-hidden" id="lgrid"></div>
-</section>
-
-<section id="medidas" class="sizesec stone" aria-labelledby="medTitle">
-  <div class="wrap">
-    <div class="shead"><p class="inv">Medidas · em centímetros</p><h2 id="medTitle" class="display">Tabela de <em>medidas.</em></h2></div>
-    <div class="sizegrid">
-    <div class="cloth" id="cloth" data-cursor="Girar">
+<section class="sec" id="medidas" aria-labelledby="medTitle">
+  <div class="shead"><h2 id="medTitle">Guia de medidas</h2><span class="muted">em centímetros</span></div>
+  <div class="sizegrid">
+    <div class="cloth" id="cloth">
       <canvas id="clothGl" aria-label="Camiseta em 3D balançando como tecido; o tamanho muda com a escolha" role="img"></canvas>
       <div class="sizepick" role="group" aria-label="Escolha o tamanho"><button data-sz="P">P</button><button data-sz="M">M</button><button data-sz="G" class="on">G</button><button data-sz="GG">GG</button><button data-sz="XG">XG</button></div>
       <div class="clothmeta"><span id="clothName">O Portal</span><button id="clothNext" aria-label="Trocar a estampa">Trocar estampa →</button></div>
     </div>
-    <div>
     <div class="tablewrap"><table>
       <thead><tr><th scope="col">Tam.</th><th scope="col">Regular</th><th scope="col">Boxy</th><th scope="col">Oversized</th></tr></thead>
       <tbody>
@@ -129,50 +87,35 @@
         <tr><th scope="row">GG</th><td>59 × 76</td><td>65 × 70</td><td>67 × 78</td></tr>
         <tr><th scope="row">XG</th><td>62 × 78</td><td>68 × 72</td><td>70 × 80</td></tr>
       </tbody>
-    </table></div>
-    <p class="note">Largura × altura da camiseta esticada. Confirme no WhatsApp antes de fechar o pedido.</p>
-    </div></div>
-    <div class="faq" aria-labelledby="faqTitle">
-      <h3 id="faqTitle" class="inv">Dúvidas</h3>
-      <details><summary><b>I.</b> Como faço o pedido?</summary><p>Monte a sua no provador e toque em “Enviar no WhatsApp”. A mensagem já vai pronta com a estampa, a modelagem e o tamanho.</p></details>
-      <details><summary><b>II.</b> Quais as formas de pagamento?</summary><p>Pix ou cartão por link de pagamento, combinados no WhatsApp.</p></details>
-      <details><summary><b>III.</b> Vocês entregam fora de Francisco Beltrão?</summary><p>Sim, enviamos para todo o Brasil. O frete é calculado pelo CEP no WhatsApp.</p></details>
-      <details><summary><b>IV.</b> Qual modelagem escolher?</summary><p>Regular para um caimento clássico, Boxy para um corte mais largo e curto, Oversized para um visual amplo e solto.</p></details>
-    </div>
-  </div>
-</section>
-
-<section id="loja" class="store dark" aria-labelledby="storeTitle">
-  <svg class="arch" id="arch" viewBox="0 0 400 520" aria-hidden="true"><path d="M40 520V230a160 160 0 0 1 320 0v290M80 520V236a120 120 0 0 1 240 0v284M20 520h360M20 150h360M10 130h380M40 230h40M320 230h40"/></svg>
-  <div class="wrap">
-    <p class="inv">Ateliê · Francisco Beltrão, PR</p>
-    <h2 id="storeTitle" class="display addr">Rua Ponta Grossa, <em>2233.</em></h2>
-    <p class="sub">Edifício Pompeia. Venha vestir antes de levar.</p>
-    <dl class="ledger dark">
-      <div><dt>Seg — Sex</dt><dd>09:00 às 18:00</dd></div>
-      <div><dt>Sáb — Dom</dt><dd>Fechada</dd></div>
-      <div><dt>Agora</dt><dd id="nowOpen">—</dd></div>
-    </dl>
-    <div class="acts">
-      <a class="btn light" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Ponta+Grossa+2233+Francisco+Beltr%C3%A3o+PR" target="_blank" rel="noopener">Abrir no mapa <i aria-hidden="true">→</i></a>
-      <a class="btn ghost wa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp <i aria-hidden="true">→</i></a>
-    </div>
+    </table><p class="note">Largura × altura da camiseta esticada. Confirme no WhatsApp antes de fechar o pedido.</p></div>
   </div>
 </section>
 </main>
 
-<footer class="foot stone">
-  <div class="wrap fwrap">
-    <p class="fmotto">Veja além.<br><em>Vista Saeculum.</em></p>
-    <dl class="flist">
-      <div><dt>Loja</dt><dd>Rua Ponta Grossa · F. Beltrão</dd></div>
-      <div><dt>Instagram</dt><dd><a href="https://instagram.com/brand.saeculum" target="_blank" rel="noopener">@brand.saeculum</a></dd></div>
-      <div><dt>WhatsApp</dt><dd><a class="wa" href="#" target="_blank" rel="noopener">(46) 98806-0653</a></dd></div>
-    </dl>
-  </div>
-  <div class="slice red" id="slice2" aria-hidden="true"><span>SAECVLVM</span><span>SAECVLVM</span></div>
-  <div class="wrap fbar"><span>© MMXXVII Saeculum Supply</span><span>Site por <a href="https://mvnexus.vercel.app" target="_blank" rel="noopener">MV NEXUS</a></span></div>
+<div class="trust" aria-label="Vantagens"><div class="track"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Envio para todo o Brasil</span><b>+</b><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Pix ou cartão</span><b>+</b><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 6.2L20 12l-6.2 1.8L12 20l-1.8-6.2L4 12l6.2-2.8z"/></svg>Edições limitadas</span><b>+</b><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Loja em Francisco Beltrão</span><b>+</b><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Envio para todo o Brasil</span><b>+</b><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Pix ou cartão</span><b>+</b><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 6.2L20 12l-6.2 1.8L12 20l-1.8-6.2L4 12l6.2-2.8z"/></svg>Edições limitadas</span><b>+</b><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Loja em Francisco Beltrão</span><b>+</b></div></div>
+
+<footer class="foot" id="rodape">
+  <img class="flogo" src="assets/logo.webp" alt="Saeculum Supply" width="617" height="199">
+  <details open><summary>Atendimento</summary><a class="wa" href="#" target="_blank" rel="noopener">Fale conosco no WhatsApp</a><a href="#medidas">Guia de medidas</a><a href="#provador">Como fazer o pedido</a></details>
+  <details open><summary>Loja</summary><p>Rua Ponta Grossa, 2233 · Edifício Pompeia<br>Francisco Beltrão, PR</p><p>Seg a sex, 9h às 18h · <b id="nowOpen">—</b></p><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Ponta+Grossa+2233+Francisco+Beltr%C3%A3o+PR" target="_blank" rel="noopener">Como chegar</a></details>
+  <details><summary>Sobre nós</summary><p>Nascemos de uma pergunta: como equilibrar o mundo que imaginamos com a realidade que vivemos? Cada peça é um convite para ver além do óbvio. Para questionar. Para expandir sua consciência.</p><p><b>Veja além. Vista Saeculum.</b></p></details>
+  <p class="pay">Pagamento por Pix ou cartão, combinado no WhatsApp.</p>
+  <p class="copy">© MMXXVII Saeculum Supply. Todos os direitos reservados.</p>
+  <div class="fbottom"><div class="soc"><a href="https://instagram.com/brand.saeculum" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg></a><a class="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2.3 2 4.2 4.6 5l1.4-1.2-1.8-1.1-1 .6c-.8-.4-1.6-1.2-2-2l.6-1-1.1-1.8z"/></svg></a></div><p>Site por <a href="https://mvnexus.vercel.app" target="_blank" rel="noopener">MV NEXUS</a></p></div>
 </footer>
+
+<div class="qv" id="qv" hidden>
+  <div class="qvbg" data-close></div>
+  <div class="qvsheet" role="dialog" aria-modal="true" aria-labelledby="qvName">
+    <button class="hbtn qvx" data-close aria-label="Fechar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="qvstage" id="qvStage"><div class="qvcard" id="qvCard"><img id="qvBack" alt=""><img id="qvFront" alt=""></div></div>
+    <div class="qvside"><button class="seg on" data-side="back">Costas</button><button class="seg" data-side="front">Frente</button><span class="muted">arraste para girar</span></div>
+    <p class="kick" id="qvNum"></p><h3 id="qvName"></h3><p class="muted" id="qvTheme"></p>
+    <p class="lab">Modelagem</p><div class="opts" id="qvFits"></div>
+    <p class="lab">Tamanho</p><div class="opts" id="qvSizes"></div>
+    <a class="pill dark" id="qvOrder" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+  </div>
+</div>
 
 <div id="chat" class="chat" aria-live="polite">
   <div class="cpanel" id="cpanel" role="dialog" aria-label="Atendimento Saeculum pelo WhatsApp" hidden>
@@ -184,6 +127,6 @@
   <button type="button" class="cfab" id="cfab" aria-label="Abrir atendimento pelo WhatsApp" aria-expanded="false"><svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8C29 8.7 23.2 3 16 3Zm0 23.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.4 10 10.1 5.4 16 5.4s10.6 4.6 10.6 10.4S21.9 26.5 16 26.5Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.5-.3Z"/></svg><span class="cdot" id="cdot" hidden>1</span></button>
 </div>
 
-<script type="module" src="js/main.js?v=13"></script>
+<script type="module" src="js/loja.js?v=1"></script>
 </body>
 </html>
