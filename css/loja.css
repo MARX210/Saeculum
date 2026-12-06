@@ -180,7 +180,7 @@ tr.hi th{color:var(--orange)}
 .qvbg{position:absolute;inset:0;background:rgba(34,26,21,.5);animation:fade .3s both}
 @keyframes fade{from{opacity:0}}
 .qvsheet{position:relative;width:100%;max-height:92svh;overflow:auto;background:var(--cream);border-radius:18px 18px 0 0;padding:16px var(--pad) calc(20px + var(--safe));animation:sheet .5s var(--eo) both;overscroll-behavior:contain}
-.qv.out .qvsheet{animation:sheetout .3s ease-in both}.qv.out .qvbg{animation:fade .3s reverse both}
+.qv.out .qvsheet{animation:sheetout .28s var(--eo) both}.qv.out .qvbg{animation:fade .3s reverse both}
 @keyframes sheet{from{transform:translateY(100%)}}
 @keyframes sheetout{to{transform:translateY(100%)}}
 .qvx{position:absolute;right:8px;top:8px;z-index:3}
@@ -242,13 +242,14 @@ tr.hi th{color:var(--orange)}
 .chat{position:fixed;right:16px;bottom:calc(16px + var(--safe));z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
 .chat>*{pointer-events:auto}
 .cfab{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--black);color:var(--cream);border:1px solid rgba(239,230,212,.35);box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .2s var(--eo),background .25s,color .25s}
-.cfab:hover{background:var(--cream);color:var(--black)}
+@media (hover:hover) and (pointer:fine){
+.cfab:hover{background:var(--cream);color:var(--black)}}
 .cfab svg{width:22px;height:22px}
 .cfab:active{transform:scale(.92)}
 .cfab::before{content:none}
 @keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.55);opacity:0}}
 .cdot{display:none!important;position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;border-radius:99px;background:#e5484d;color:#fff;font:700 12px/22px Pop,sans-serif;text-align:center;box-shadow:0 0 0 2px #0e0b09;animation:pop .4s var(--eo)}
-@keyframes pop{from{transform:scale(0)}}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
 .cnudge{max-width:210px;padding:10px 14px;border-radius:0;background:var(--cream);color:var(--ink);font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer;animation:rise .45s var(--eo)}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .cpanel{width:min(370px,calc(100vw - 24px));height:min(560px,calc(100dvh - 120px));display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#0b141a;box-shadow:0 24px 60px rgba(0,0,0,.6);transform-origin:100% 100%;animation:open .35s var(--eo)}
@@ -281,3 +282,10 @@ tr.hi th{color:var(--orange)}
 body.in-studio .chat{opacity:0;pointer-events:none;transform:translateY(20px)}
 
 .cfab{background:var(--orange);color:var(--cream);border:0}.cnudge{background:var(--cream);border-radius:16px 16px 4px 16px;text-transform:none;font-size:13px}
+
+/* ---- polimento de toque (skills: Emil Kowalski mobile-native + animate) ---- */
+html{-webkit-tap-highlight-color:transparent}
+a,button,summary,label,[role=button]{touch-action:manipulation}
+button,.pill,.hbtn,.cfab,.plus,.opts button,.sizepick button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.opts button:active,.sizepick button:active{transform:scale(.96)}
+.opts button,.sizepick button{transition-property:background-color,color,border-color,transform}

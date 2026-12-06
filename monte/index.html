@@ -56,7 +56,8 @@ svg{display:block}
 #more{position:absolute;right:14px;top:58px;width:220px;padding:6px;display:flex;flex-direction:column;transform-origin:top right;transform:scale(.9);opacity:0;pointer-events:none;transition:.25s var(--ease);z-index:40}
 #more.open{transform:none;opacity:1;pointer-events:auto}
 #more button,#more a{padding:11px 12px;border-radius:12px;text-align:left;color:var(--ink-2);text-decoration:none;font-size:14px}
-#more button:hover,#more a:hover{background:var(--glass-2);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){
+#more button:hover,#more a:hover{background:var(--glass-2);color:var(--ink)}}
 
 #tabs{position:relative;flex:0 0 auto;z-index:29;margin:0 12px;display:flex;padding:4px;border-radius:30px;overflow-x:auto;scrollbar-width:none}
 #tabs::-webkit-scrollbar{display:none}
@@ -90,9 +91,12 @@ svg{display:block}
 .hs::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff}
 .hs::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #fff;animation:ping 2.4s infinite}
 @keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
-.hs:hover{transform:scale(1.18)}
+@media (hover:hover) and (pointer:fine){
+.hs:hover{transform:scale(1.18)}}
 .hs span{position:absolute;left:34px;top:50%;transform:translate(-6px,-50%);opacity:0;pointer-events:none;white-space:nowrap;padding:7px 11px;border-radius:10px;background:rgba(24,19,15,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);font-size:12px;transition:.25s}
-.hs:hover span,.hs.show span{opacity:1;transform:translate(0,-50%)}
+.hs.show span{opacity:1;transform:translate(0,-50%)}
+@media (hover:hover) and (pointer:fine){
+.hs:hover span{opacity:1;transform:translate(0,-50%)}}
 .hs.left span{left:auto;right:34px}
 
 #profile{position:absolute;left:12px;top:4px;display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:16px;z-index:3}
@@ -131,9 +135,13 @@ svg{display:block}
 .card{position:relative;height:132px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,rgba(233,214,180,.14),rgba(233,214,180,.03));transition:transform .3s,box-shadow .3s,opacity .3s}
 .card .im{position:absolute;inset:-20%;background:center 38%/auto 112% no-repeat;transition:transform .4s}
 .card .tag{position:absolute;left:6px;right:6px;bottom:6px;padding:4px 6px;border-radius:8px;background:rgba(18,14,11,.72);font-size:10px;text-align:center;transform:translateY(130%);transition:transform .3s}
-.card:hover{transform:translateY(-3px)}
-.card:hover .im{transform:scale(1.06)}
-.card:hover .tag,.card.on .tag{transform:none}
+@media (hover:hover) and (pointer:fine){
+.card:hover{transform:translateY(-3px)}}
+@media (hover:hover) and (pointer:fine){
+.card:hover .im{transform:scale(1.06)}}
+.card.on .tag{transform:none}
+@media (hover:hover) and (pointer:fine){
+.card:hover .tag{transform:none}}
 .card.on{box-shadow:var(--glow),0 0 0 3px rgba(233,214,180,.22)}
 .card.roul{box-shadow:0 0 0 1.5px #fff}
 .card .fh{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#1a140f;display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
@@ -193,9 +201,11 @@ td.col{color:var(--ink)}
 #story .caret{display:inline-block;width:2px;height:1em;background:var(--ink);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .big{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;border-radius:999px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);text-decoration:none;color:var(--ink);transition:.25s}
-.big:hover{background:var(--ink);color:#1a140f}
+@media (hover:hover) and (pointer:fine){
+.big:hover{background:var(--ink);color:#1a140f}}
 .big.wa{background:#B9502B;color:#f2e5d5;border-color:#B9502B}
-.big.wa:hover{background:#fff}
+@media (hover:hover) and (pointer:fine){
+.big.wa:hover{background:#fff}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
 #real{padding:16px 18px}
@@ -210,18 +220,22 @@ td.col{color:var(--ink)}
 #ddList{position:absolute;right:0;bottom:46px;width:180px;padding:6px;display:flex;flex-direction:column;opacity:0;transform:translateY(8px);pointer-events:none;transition:.25s;z-index:5}
 #dd.open #ddList{opacity:1;transform:none;pointer-events:auto}
 #ddList button{padding:9px 10px;border-radius:10px;text-align:left;font-size:14px;color:var(--ink-2)}
-#ddList button:hover,#ddList button.on{background:var(--glass-2);color:var(--ink)}
+#ddList button.on{background:var(--glass-2);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){
+#ddList button:hover{background:var(--glass-2);color:var(--ink)}}
 #thumbsRow{display:flex;align-items:center;gap:10px}
 #thumbs{flex:1;display:flex;gap:10px;overflow:hidden;transition:transform .35s}
 .th{position:relative;flex:0 0 auto;width:58px;height:58px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background-repeat:no-repeat;background-color:#141010;transition:transform .25s,box-shadow .3s}
 .th i{position:absolute;inset:0;mix-blend-mode:soft-light}
 .th em{position:absolute;left:0;right:0;bottom:0;font:600 9px/1 Pop;font-style:normal;text-align:center;padding:4px 0;background:rgba(14,11,9,.6)}
-.th:hover{transform:translateY(-3px)}
+@media (hover:hover) and (pointer:fine){
+.th:hover{transform:translateY(-3px)}}
 .th.on{box-shadow:var(--glow)}
 #nextF{width:36px;height:36px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center}
 #save{padding:12px}
 #saveBtn{position:relative;overflow:hidden;width:100%;height:56px;border-radius:16px;border:1.5px solid #fff;font-size:15px;letter-spacing:.08em;box-shadow:0 0 18px rgba(255,230,190,.3),inset 0 0 14px rgba(255,230,190,.12);transition:.25s}
-#saveBtn:hover{background:#fff;color:#1a140f}
+@media (hover:hover) and (pointer:fine){
+#saveBtn:hover{background:#fff;color:#1a140f}}
 #saveBtn::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg)}
 #saveBtn.shine::after{animation:shine .9s}
 @keyframes shine{to{left:130%}}
@@ -272,7 +286,9 @@ td.col{color:var(--ink)}
   #pBtns .ico{width:18px;height:18px}
   #side{position:absolute;left:24px;top:236px;width:172px;height:470px;padding:10px;display:flex;flex-direction:column;gap:2px;transition:transform .6s var(--ease)}
   #side button{position:relative;z-index:1;height:54px;border-radius:16px;display:flex;align-items:center;gap:14px;padding:0 14px;font-size:16px;color:var(--ink-2);transition:color .3s}
-  #side button:hover,#side button.on{color:var(--ink)}
+  #side button.on{color:var(--ink)}
+  @media (hover:hover) and (pointer:fine){
+  #side button:hover{color:var(--ink)}}
   #sideInd{position:absolute;left:10px;width:152px;height:54px;border-radius:16px;transition:top .45s var(--ease)}
   #rand{left:24px;top:722px;right:auto;width:220px;height:52px;justify-content:center;font-size:15px;transition:transform .6s var(--ease)}
   #rand span{display:inline}
